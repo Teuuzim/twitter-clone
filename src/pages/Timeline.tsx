@@ -16,13 +16,16 @@ export function Timeline() {
 
   function createNewTweet(event: FormEvent) {
     event.preventDefault();
-    setTweets([newTweet, ...tweets]); // react reagindo as alteracoes que eu fiz na variavel
+    if (!newTweet.trim()) return;
+    setTweets([newTweet.trim(), ...tweets]); // react reagindo as alteracoes que eu fiz na variavel
     setNewTweet("");
   }
 
   function handleHotKeySubmit(event: KeyboardEvent) {
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
-      setTweets([newTweet, ...tweets]);
+      event.preventDefault();
+      if (!newTweet.trim()) return;
+      setTweets([newTweet.trim(), ...tweets]);
       setNewTweet("");
     }
   }
@@ -39,6 +42,7 @@ export function Timeline() {
           />
           <ReactTextareaAutosize
             id="tweet"
+            aria-label="Write your tweet"
             value={newTweet}
             placeholder="What's happening"
             onKeyDown={handleHotKeySubmit}
@@ -47,7 +51,7 @@ export function Timeline() {
             }}
           />
         </label>
-        <button type="submit">Tweet</button>
+        <button type="submit" disabled={!newTweet.trim()}>Tweet</button>
       </form>
 
       <Separator />
