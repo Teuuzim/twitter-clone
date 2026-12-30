@@ -44,6 +44,12 @@
   border: 0;
 }
 
-.new-tweet-form button[type="submit"]:hover {
+.new-tweet-form button[type="submit"]:not(:disabled):hover {
   filter: brightness(0.8);
+}
+
+.new-tweet-form button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
 }

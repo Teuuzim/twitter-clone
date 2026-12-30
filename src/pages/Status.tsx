@@ -16,13 +16,16 @@ export default function Status() {
 
   function createNewAnswer(event: FormEvent) {
     event.preventDefault();
-    setAnswers([newAnswers, ...answers]);
+    if (!newAnswers.trim()) return;
+    setAnswers([newAnswers.trim(), ...answers]);
     setNewAnswers(""); // react reagindo as alteracoes que eu fiz na variavel
   }
 
   function handleHotKeySubmit(event: KeyboardEvent) {
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
-      setAnswers([newAnswers, ...answers]);
+      event.preventDefault();
+      if (!newAnswers.trim()) return;
+      setAnswers([newAnswers.trim(), ...answers]);
       setNewAnswers("");
     }
   }
@@ -45,6 +48,7 @@ export default function Status() {
           />
           <ReactTextareaAutosize
             id="tweet"
+            aria-label="Write your answer"
             value={newAnswers}
             onKeyDown={handleHotKeySubmit}
             onChange={(event) => {
@@ -53,7 +57,7 @@ export default function Status() {
             placeholder="Tweet your answer"
           />
         </label>
-        <button type="submit">Answer</button>
+        <button type="submit" disabled={!newAnswers.trim()}>Answer</button>
       </form>
 
       {answers.map((answer) => {

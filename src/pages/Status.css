@@ -46,6 +46,12 @@
   border: 0;
 }
 
-.answer-tweet-form button[type="submit"]:hover {
+.answer-tweet-form button[type="submit"]:not(:disabled):hover {
   filter: brightness(0.8);
+}
+
+.answer-tweet-form button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
 }
